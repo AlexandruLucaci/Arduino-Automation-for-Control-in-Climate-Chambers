@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 163.8, "left": -144.6, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 67.4, "left": 345.6, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay2", "top": 125, "left": 345.6, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay3", "top": 182.6, "left": 345.6, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay4", "top": 240.2, "left": 345.6, "attrs": {} },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -453.2, "left": -148, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 54,
+      "left": 522.6,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 111.6,
+      "left": 522.6,
+      "attrs": { "color": "yellow", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 169.2,
+      "left": 522.6,
+      "attrs": { "color": "blue", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": 226.8,
+      "left": 522.6,
+      "attrs": { "color": "green", "flip": "1" }
+    },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": 211.2, "left": 613.8, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd2",
+      "top": -339.2,
+      "left": 226.4,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "keypad1:C4", "uno:2", "green", [ "v48", "h57.3" ] ],
+    [ "keypad1:C3", "uno:3", "green", [ "v57.6", "h57.45" ] ],
+    [ "keypad1:C2", "uno:4", "green", [ "v67.2", "h67.2" ] ],
+    [ "keypad1:C1", "uno:5", "green", [ "v76.8", "h67.1" ] ],
+    [ "keypad1:R4", "uno:6", "green", [ "v86.4", "h57.4" ] ],
+    [ "keypad1:R3", "uno:7", "green", [ "v96", "h66.9" ] ],
+    [ "keypad1:R2", "uno:8", "green", [ "v105.6", "h66.8", "v182.4" ] ],
+    [ "keypad1:R1", "uno:9", "green", [ "v115.2", "h57.6" ] ],
+    [ "relay1:GND", "uno:GND.1", "black", [ "h-48", "v-19.6", "h-326.7" ] ],
+    [ "relay2:GND", "uno:GND.1", "black", [ "h-38.4", "v-67.6", "h-336.3" ] ],
+    [ "relay3:GND", "uno:GND.1", "black", [ "h-48", "v-115.6", "h-326.7" ] ],
+    [ "relay4:GND", "uno:GND.1", "black", [ "h-67.2", "v-163.6", "h-307.5" ] ],
+    [ "relay1:VCC", "uno:5V", "red", [ "h-38.4", "v297.6", "h-288" ] ],
+    [ "relay2:VCC", "uno:5V", "red", [ "h-28.8", "v249.6", "h-297.6" ] ],
+    [ "relay3:VCC", "uno:5V", "red", [ "h-19.2", "v201.6", "h-307.2" ] ],
+    [ "relay4:VCC", "uno:5V", "red", [ "h-9.6", "v153.6", "h-316.8" ] ],
+    [ "relay1:IN", "uno:10", "blue", [ "h-9.6", "v19", "h-336" ] ],
+    [ "relay2:IN", "uno:11", "blue", [ "h-105.6", "v-29", "h-240" ] ],
+    [ "relay3:IN", "uno:12", "blue", [ "h-115.2", "v-77", "h-240", "v28.8" ] ],
+    [ "relay4:IN", "uno:13", "blue", [ "h-124.8", "v-125", "h-240" ] ],
+    [ "relay1:GND", "led1:C", "black", [ "h0", "v-115.6", "h240", "v124.8", "h-38.4" ] ],
+    [ "led1:A", "relay1:NC", "green", [ "v0" ] ],
+    [ "led4:A", "relay4:NC", "green", [ "v0" ] ],
+    [ "led2:A", "relay2:NC", "green", [ "v0" ] ],
+    [ "led3:A", "relay3:NC", "green", [ "v0" ] ],
+    [ "led4:C", "gnd1:GND", "green", [ "v0" ] ],
+    [ "led3:C", "gnd1:GND", "green", [ "v0" ] ],
+    [ "led2:C", "gnd1:GND", "green", [ "v0" ] ],
+    [ "lcd2:GND", "uno:GND.2", "black", [ "h-48", "v681.6", "h-163.2" ] ],
+    [ "lcd2:VCC", "uno:5V", "red", [ "h-38.4", "v672.1", "h-172.8" ] ],
+    [ "lcd2:SDA", "uno:A4", "green", [ "h-96", "v662.6", "h-28.8" ] ],
+    [ "lcd2:SCL", "uno:A5", "green", [ "h-86.4", "v653.1", "h-38.4" ] ],
+    [ "relay1:COM", "uno:5V", "red", [ "h20.4", "v325", "h-460.8" ] ],
+    [ "relay2:COM", "uno:5V", "red", [ "h30", "v277", "h-470.4" ] ],
+    [ "relay3:COM", "uno:5V", "red", [ "h39.6", "v229", "h-480" ] ],
+    [ "relay4:COM", "uno:5V", "red", [ "h49.2", "v181", "h-489.6" ] ]
+  ],
+  "dependencies": {}
+}
